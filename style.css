@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #1c2430; background: #f6f7f9; }
+header, main, article, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 20px; }
+h1 { margin: 0 0 4px; font-size: 1.8rem; }
+h2 { font-size: 1.15rem; margin: 20px 0 8px; }
+a { color: #1259a7; }
+main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; padding-top: 12px; }
+#stage { text-align: center; }
+#stage:fullscreen { background: #f6f7f9; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.wheel-wrap { position: relative; width: 100%; max-width: 520px; margin: 0 auto; }
+#stage:fullscreen .wheel-wrap { width: 72vmin; max-width: none; }
+canvas { display: block; width: 100%; aspect-ratio: 1; cursor: pointer; }
+.pointer { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); z-index: 1;
+  border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 30px solid #1c2430; }
+#result { font-size: 1.4rem; font-weight: 700; min-height: 2.2rem; margin: 8px 0; overflow-wrap: anywhere; }
+button, select, textarea { font: inherit; }
+button { padding: 8px 14px; border: 1px solid #b9c1cc; border-radius: 8px; background: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: #1565c0; border-color: #1565c0; color: #fff; font-size: 1.2rem; font-weight: 700; padding: 10px 44px; }
+label { font-weight: 600; }
+textarea { width: 100%; padding: 10px; border: 1px solid #b9c1cc; border-radius: 8px; resize: vertical; }
+select { padding: 6px; border-radius: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+#history { max-height: 180px; overflow: auto; padding-left: 28px; margin: 0 0 10px; }
+pre { background: #fff; border: 1px solid #dde2e8; border-radius: 8px; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; }
+footer { padding: 24px 16px; font-size: .9rem; }
+.embed { background: #fff; }
+.embed .page-only { display: none; }
+.embed footer { padding: 8px 16px; text-align: center; }
+@media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); } }

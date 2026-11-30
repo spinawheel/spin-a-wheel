@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-source wheel spinner you can embed | Spin a wheel</title>
+  <meta name="description" content="A small open-source wheel spinner by Spin a wheel. Fair draw from the browser's secure random generator, share links, iframe embed and offline use.">
+  <link rel="canonical" href="https://spinawheel.github.io/spin-a-wheel/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open-source wheel spinner you can embed">
+  <meta property="og:description" content="Fair draw, share links, iframe embed and offline use. No account.">
+  <meta property="og:url" content="https://spinawheel.github.io/spin-a-wheel/">
+  <meta property="og:image" content="https://spinawheel.github.io/spin-a-wheel/icon-512.png">
+  <meta name="theme-color" content="#1565c0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-only">
+    <h1>Simple wheel spinner</h1>
+    <p>The open-source mini version of <a href="https://spinawheel.org/">Spin a wheel</a>. Type one entry per line and spin.</p>
+  </header>
+
+  <main>
+    <section id="stage" aria-label="Wheel">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" role="img" aria-label="Spinning wheel with your entries"></canvas>
+      </div>
+      <p id="result" role="status" aria-live="polite">Press Spin to draw.</p>
+      <button id="spin" type="button" class="primary">Spin</button>
+    </section>
+
+    <section class="panel" aria-label="Entries and results">
+      <label for="entries">Entries (one per line)</label>
+      <textarea id="entries" rows="10" spellcheck="false"></textarea>
+      <div class="row">
+        <label for="duration">Spin time</label>
+        <select id="duration">
+          <option value="3">3 seconds</option>
+          <option value="5" selected>5 seconds</option>
+          <option value="10">10 seconds</option>
+        </select>
+      </div>
+      <div class="row">
+        <button id="remove" type="button" disabled>Remove winner</button>
+        <button id="share" type="button">Copy share link</button>
+        <button id="fullscreen" type="button">Full screen</button>
+      </div>
+      <h2>Results</h2>
+      <ol id="history"></ol>
+      <button id="clear" type="button">Clear results</button>
+    </section>
+  </main>
+
+  <article class="page-only">
+    <h2>How the draw works</h2>
+    <p>The winner is picked first, using <code>crypto.getRandomValues</code> with rejection sampling, so every line has the same chance. The wheel then turns until that slice is under the pointer. A name written on two lines gets two chances. You can read the code in <a href="https://github.com/spinawheel/spin-a-wheel/blob/main/draw.js">draw.js</a>.</p>
+
+    <h2>Put it on your own page</h2>
+    <p>Copy this code. Change the names after <code>#names=</code> and separate them with <code>%0A</code>.</p>
+    <pre><code>&lt;iframe src="https://spinawheel.github.io/spin-a-wheel/?embed=1#names=Red%0AGreen%0ABlue"
+  title="Wheel spinner" width="100%" height="720" style="border:0" allow="fullscreen; clipboard-write"&gt;&lt;/iframe&gt;</code></pre>
+
+    <h2>Use it as an app</h2>
+    <p>After the first visit the page also works offline. In Chrome or Edge choose "Install app"; on iPhone use Share, then "Add to Home Screen". Your list is stored only in this browser.</p>
+
+    <h2>Need more than this?</h2>
+    <p>The full website keeps a separate list for every class or event, imports Excel and CSV files and has ready-made tools such as a <a href="https://spinawheel.org/random-name-picker-q3/">random name picker</a> and a <a href="https://spinawheel.org/random-team-generator-q20/">random team generator</a>.</p>
+  </article>
+
+  <footer>
+    <a href="https://spinawheel.org/" target="_blank" rel="noopener">Spin a wheel</a>
+    <span class="page-only">· <a href="https://github.com/spinawheel/spin-a-wheel">Source on GitHub</a> · MIT license</span>
+  </footer>
+
+  <script src="draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
